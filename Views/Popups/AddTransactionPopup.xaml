@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<mopups:PopupPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:mopups="clr-namespace:Mopups.Pages;assembly=Mopups"
+    xmlns:local="clr-namespace:Transactions.MarkupExtensions"
+    x:Class="Transactions.Views.Popups.AddTransactionPopup"
+    BackgroundColor="#80000000"
+    FlowDirection="RightToLeft">
+
+    <Border 
+        Padding="20"
+        BackgroundColor="#1b263b"
+        StrokeShape="RoundRectangle 20"
+        VerticalOptions="Center"
+        HorizontalOptions="Center"
+        WidthRequest="300">
+
+        <VerticalStackLayout Spacing="10">
+
+            <Label Text="{local:Loc AddTransactionBTN}"  FontSize="20" HorizontalOptions="Center" />
+
+            <Entry Placeholder="{local:Loc AddTransactionTitle}" PlaceholderColor="DarkGray" 
+                   Text="{Binding Title}" />
+
+            <!-- Entry مبلغ با فرمت عددی -->
+            <Entry x:Name="AmountEntry" Placeholder="{local:Loc Amount}" PlaceholderColor="DarkGray" 
+                   Keyboard="Numeric"
+                   Text="{Binding AmountText, Mode=TwoWay}" Unfocused="AmountEntry_Unfocused"/>
+
+            <Border Stroke="#CCC"
+            StrokeThickness="2"
+            BackgroundColor="Transparent"
+            StrokeShape="RoundRectangle 10">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="Transparent" Offset="0.0" />
+                        <GradientStop Color="Transparent" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Picker ItemsSource="{Binding Banks}"
+                SelectedItem="{Binding SelectedBank}"              
+                TextColor="White"
+                BackgroundColor="Transparent"
+                HeightRequest="44" 
+                FontSize="13"/>
+            </Border>
+
+            <!-- RadioButton گروهی برای نوع تراکنش -->
+            <StackLayout Orientation="Horizontal" Spacing="20" HorizontalOptions="Center">
+                <RadioButton Content="{local:Loc IncomeRB}" IsChecked="{Binding IsIncome}" GroupName="TransactionType" />
+                <RadioButton Content="{local:Loc CostRB}" IsChecked="{Binding IsExpense}" GroupName="TransactionType" />
+            </StackLayout>
+
+            <Entry x:Name="DateEntry"
+            Text="{Binding Transaction.DateString}" FontSize="12"
+            Placeholder="{local:Loc DatePlaceholder}" PlaceholderColor="DarkGray"
+            />
+          
+            <Border StrokeShape="RoundRectangle 5">
+                <Editor Placeholder="{local:Loc AddTransactionDescription}"  AutoSize="TextChanges" BackgroundColor="White"
+                        Text="{Binding Description}" TextColor="Black" HeightRequest="80" />
+            </Border>
+
+            <Button Text="{local:Loc SaveTransaction}"  FontAttributes="Bold" 
+                    Command="{Binding SaveCommand}" BackgroundColor="#2196F3" TextColor="White"/>
+        </VerticalStackLayout>
+    </Border>
+</mopups:PopupPage>

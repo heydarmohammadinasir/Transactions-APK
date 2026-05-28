@@ -2,9 +2,16 @@
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:Transactions"
+             xmlns:converters="clr-namespace:Transactions.Converters"
              x:Class="Transactions.App">
     <Application.Resources>
         <ResourceDictionary>
+            <converters:BoolToColorConverter x:Key="BoolToColorConverter" 
+                             TrueColor="DodgerBlue" 
+                             FalseColor="LightGray"/>
+            <converters:BoolToColorConverter1 x:Key="BoolToColorConverter1" />
+            <converters:BalanceConverter x:Key="BalanceConverter" />
+            <converters:BalanceColorConverter x:Key="BalanceColorConverter" />
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />

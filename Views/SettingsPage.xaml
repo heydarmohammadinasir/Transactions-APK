@@ -1,0 +1,130 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Transactions.MarkupExtensions"
+             x:Class="Transactions.Views.SettingsPage"
+             Title="{local:Loc BackToMainPage}" FlowDirection="RightToLeft">
+     
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <!--🌐 انتخاب زبان سفارشی-->
+            <Border Stroke="{DynamicResource TextColor}"                    
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1.5"
+                Padding="15"
+                Margin="0,5"               
+                >
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{local:Loc SelectLanguage}" FontSize="18" FontAttributes="Bold"/>
+                    <HorizontalStackLayout Spacing="10">
+                        <Button x:Name="FarsiBTN" Text="فارسی" FontAttributes="Bold" BackgroundColor="GhostWhite" TextColor="#190649" Clicked="FarsiBTN_Clicked"/>
+                        <Button x:Name="ArabicBTN" Text="العربية" FontAttributes="Bold" BackgroundColor="GhostWhite" TextColor="#190649" Clicked="ArabicBTN_Clicked"/>
+                        <Button x:Name="EnglishBTN" Text="English" FontAttributes="Bold" BackgroundColor="GhostWhite" TextColor="#190649" Clicked="EnglishBTN_Clicked"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator x:Name="ActivityIndicator"
+            IsVisible="Collapse"
+            Color="Blue"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"/>
+
+            <!--بکاپ-->
+            <Border                  
+                    StrokeShape="RoundRectangle 16"
+                    StrokeThickness="1.5"
+                    Padding="15"
+                    Margin="0,5">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{local:Loc BackupRestoreData}"
+                           FontSize="18"                         
+                           FontAttributes="Bold"/>
+
+                    <Button Text="{local:Loc CreateBackup}"
+                            Command="{Binding CreateBackupCommand}" FontAttributes="Bold"
+                            BackgroundColor="GhostWhite" TextColor="#190649"
+                            CornerRadius="12"/>
+
+                    <Button Text="{local:Loc RestoreBackup}" FontAttributes="Bold"
+                            Command="{Binding RestoreBackupCommand}"          
+                            BackgroundColor="GhostWhite" TextColor="#190649"
+                            CornerRadius="12"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!--پاک کردن داده‌ها-->
+            <Border Stroke="Crimson"                 
+                    StrokeShape="RoundRectangle 16"
+                    StrokeThickness="1.5"
+                    Padding="15"
+                    Margin="0,5"
+                    >
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{local:Loc ClearData}"
+                           FontSize="18"
+                           TextColor="Crimson"
+                           FontAttributes="Bold"/>
+
+                    <Button Text="{local:Loc DeleteAllTransactions}"
+                            Command="{Binding ClearAllCommand}"
+                            BackgroundColor="Crimson"
+                            TextColor="White" FontAttributes="Bold"
+                            CornerRadius="12"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!--ارتباط با توسعه‌دهنده-->
+            <Border 
+                Stroke="{DynamicResource TextColor}"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1.5"
+                Padding="15"
+                Margin="0,5">
+
+
+                <VerticalStackLayout Spacing="10">
+
+                    <HorizontalStackLayout>
+                        <Label FontSize="12"
+                        TextColor="White" FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        Text="{local:Loc Developer}" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="{local:Loc ContactTheDeveloper}"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center" />
+
+                    <Grid ColumnDefinitions="Auto,Auto,Auto"
+                     ColumnSpacing="30"
+                     HorizontalOptions="Center">
+
+                        <ImageButton Grid.Column="0"
+                     Source="bale.png"
+                     HeightRequest="40"
+                     WidthRequest="40"
+                     Clicked="BaleButton_Clicked"
+                     BackgroundColor="Transparent"/>
+
+                        <ImageButton Grid.Column="1"
+                     Source="telegram.png"
+                     HeightRequest="40"
+                     WidthRequest="40"
+                     Clicked="TelegramButton_Clicked"
+                     BackgroundColor="Transparent"/>
+
+                        <ImageButton Grid.Column="2"
+                     Source="instagram.png"
+                     HeightRequest="40"
+                     WidthRequest="40"
+                     Clicked="InstagramButton_Clicked"
+                     BackgroundColor="Transparent"/>
+
+                    </Grid>
+                    <Label Text="{local:Loc AppVersion}" TextColor="Gold" FontSize="12" FontAttributes="Bold"/>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

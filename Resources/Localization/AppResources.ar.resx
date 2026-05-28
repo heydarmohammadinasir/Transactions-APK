@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings" xml:space="preserve">
+    <value>إعدادات</value>
+  </data>
+  <data name="CreateBackup" xml:space="preserve">
+    <value>إنشاء نسخة احتياطية</value>
+  </data>
+  <data name="RestoreBackup" xml:space="preserve">
+    <value>استعادة النسخ الاحتياطي</value>
+  </data>
+  <data name="ClearData" xml:space="preserve">
+    <value>⚠️ مسح البيانات</value>
+  </data>
+  <data name="BackupRestoreData" xml:space="preserve">
+    <value>💾 النسخ الاحتياطي و استعادة البيانات</value>
+  </data>
+  <data name="SelectLanguage" xml:space="preserve">
+    <value>اختيار اللغة:</value>
+  </data>
+  <data name="DeleteAllTransactions" xml:space="preserve">
+    <value>حذف جميع المعاملات</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>إدارة المعاملات</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>🔍 ابحث حسب العنوان أو البنك ...</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>تفاصيل</value>
+  </data>
+  <data name="Developer" xml:space="preserve">
+    <value>المطور: حيدر محمدي نصیر</value>
+  </data>
+  <data name="PopupDescription" xml:space="preserve">
+    <value>وصف:</value>
+  </data>
+  <data name="ClosePopup" xml:space="preserve">
+    <value>اغلاق</value>
+  </data>
+  <data name="DeleteItem" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="BackToMainPage" xml:space="preserve">
+    <value>العودة</value>
+  </data>
+  <data name="AddTransactionTitle" xml:space="preserve">
+    <value>عنوان:</value>
+  </data>
+  <data name="AddTransactionDescription" xml:space="preserve">
+    <value>وصف ...</value>
+  </data>
+  <data name="SaveTransaction" xml:space="preserve">
+    <value>تسجيل المعاملة</value>
+  </data>
+  <data name="DatePlaceholder" xml:space="preserve">
+    <value>تاريخ المعاملة (مثال: 1405/02/01)</value>
+  </data>
+  <data name="EnterDateToast" xml:space="preserve">
+    <value>أدخل التاريخ!</value>
+  </data>
+  <data name="SuccessAddTransactionToast" xml:space="preserve">
+    <value>تم حفظ العملية بنجاح.</value>
+  </data>
+  <data name="AddTransactionRequiredToast" xml:space="preserve">
+    <value>أدخل الأساسيات!</value>
+  </data>
+  <data name="DeleteWarningAlert" xml:space="preserve">
+    <value>حذف المعاملة</value>
+  </data>
+  <data name="DeleteAlertContent" xml:space="preserve">
+    <value>هل تريد حذف المعاملة؟</value>
+  </data>
+  <data name="DeleteNoteOK" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="DeleteNoteCancel" xml:space="preserve">
+    <value>لا</value>
+  </data>
+  <data name="ClearDataWarningTitle" xml:space="preserve">
+    <value>مسح جميع البيانات</value>
+  </data>
+  <data name="ClearDataWarningContent" xml:space="preserve">
+    <value>تأكيد حذف كافة البيانات؟</value>
+  </data>
+  <data name="DeletingDataYes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="DeletingDataNo" xml:space="preserve">
+    <value>لا</value>
+  </data>
+  <data name="DeletingDataSuccess" xml:space="preserve">
+    <value>تم الحذف بنجاح.</value>
+  </data>
+  <data name="AllTransactionsDeleted" xml:space="preserve">
+    <value>تم حذف كافة المعلومات.</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>تمام</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>خطأ في تنفيذ العملية!</value>
+  </data>
+  <data name="BackupSaved" xml:space="preserve">
+    <value>النسخة الاحتياطية</value>
+  </data>
+  <data name="BackupSavedSuccess" xml:space="preserve">
+    <value>تم حفظ النسخ الاحتياطي بنجاح</value>
+  </data>
+  <data name="SelectBackupFile" xml:space="preserve">
+    <value>حدد ملف النسخ الاحتياطي</value>
+  </data>
+  <data name="RestoreSuccessMessage" xml:space="preserve">
+    <value>تمت استعادة الملف بنجاح.</value>
+  </data>
+  <data name="RestoreSuccessTitle" xml:space="preserve">
+    <value>استعادة البيانات</value>
+  </data>
+  <data name="EnterFullDateAndTimeErrorMessage" xml:space="preserve">
+    <value>الرجاء إدخال التاريخ و الوقت. (مثال: ١٤٠٣/٠٥/٢٥ ١٤:٣٠)</value>
+  </data>
+  <data name="EnterFullDateErrorMessage" xml:space="preserve">
+    <value>يجب أن يكون تنسيق التاريخ هو yyyy/MM/dd.</value>
+  </data>
+  <data name="HourFormatErrorMessage" xml:space="preserve">
+    <value>ينبغي أن يكون تنسيق الوقت HH:mm</value>
+  </data>
+  <data name="InvalidDateErrorMessage" xml:space="preserve">
+    <value>التاريخ المدخل غير صالح!</value>
+  </data>
+  <data name="EnterDates" xml:space="preserve">
+    <value>يرجى إدخال كلا التاريخين!</value>
+  </data>
+  <data name="unRecognizedErrorMessage" xml:space="preserve">
+    <value>خطأ غير معروف!</value>
+  </data>
+  <data name="ContactTheDeveloper" xml:space="preserve">
+    <value>اتصل بالمطور:</value>
+  </data>
+  <data name="Telegram" xml:space="preserve">
+    <value>تیلیجرام</value>
+  </data>
+  <data name="Instagram" xml:space="preserve">
+    <value>انستغرام</value>
+  </data>
+  <data name="AppVersion" xml:space="preserve">
+    <value>إصدار التطبيق: 1.1</value>
+  </data>
+  <data name="FromDate" xml:space="preserve">
+    <value>من التاريخ (مثال: 1405/02/01)</value>
+  </data>
+  <data name="ToDate" xml:space="preserve">
+    <value>حتى تاريخه (مثال: 1405/02/31)</value>
+  </data>
+  <data name="SearchBTN" xml:space="preserve">
+    <value>🔍 ابحث ضمن نطاق التاريخ المحدد</value>
+  </data>
+  <data name="AddTransactionBTN" xml:space="preserve">
+    <value>إضافة معاملة</value>
+  </data>
+  <data name="Income" xml:space="preserve">
+    <value>دخل:</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>ریال</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>التكاليف:</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>كمية:</value>
+  </data>
+  <data name="IncomeRB" xml:space="preserve">
+    <value>دخل</value>
+  </data>
+  <data name="CostRB" xml:space="preserve">
+    <value>تکلیف</value>
+  </data>
+</root>

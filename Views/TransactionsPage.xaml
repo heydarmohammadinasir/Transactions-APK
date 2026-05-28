@@ -1,0 +1,160 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Transactions.Views.TransactionsPage"
+             xmlns:local="clr-namespace:Transactions.MarkupExtensions"
+             xmlns:vm="clr-namespace:Transactions.ViewModels"
+             Title="{local:Loc AppName}" FlowDirection="RightToLeft">
+
+    <Shell.TitleView>
+        <VerticalStackLayout >
+            <Grid>
+                <!--<Label Text="برگشت به صفحه اصلی" Grid.Column="0" Margin="-10,5,0,0"  FontSize="14" FontAttributes="Bold"/>-->
+                <Label Text="{local:Loc AppName}"  VerticalTextAlignment="Center" HorizontalOptions="Center" TextColor="GhostWhite" FontSize="16" FontAttributes="Bold"/>
+                <ImageButton Source="settings.png" HorizontalOptions="End" Margin="0,5,20,0" HeightRequest="1" WidthRequest="1" Command="{Binding SettingsPageCommand}"/>
+            </Grid>
+        </VerticalStackLayout>
+    </Shell.TitleView>
+
+    <Grid RowDefinitions="Auto, *" Padding="10" BackgroundColor="#0d1b2a">
+        <VerticalStackLayout Grid.Row="0" Padding="15" Spacing="15">
+            <Entry Placeholder="{local:Loc SearchPlaceholder}" PlaceholderColor="DarkGray"  HorizontalOptions="Fill"
+            Text="{Binding SearchText, Mode=TwoWay}" ClearButtonVisibility="WhileEditing"/>
+
+            <!-- سرچ بازه تاریخ شمسی -->
+            <HorizontalStackLayout Spacing="8">
+                <Entry Placeholder="{local:Loc FromDate}"
+                       PlaceholderColor="DarkGray"
+                        FontSize="12"
+                       Text="{Binding FromDateShamsi, Mode=TwoWay}"
+                       WidthRequest="175"/>
+
+                <Entry Placeholder="{local:Loc ToDate}"
+                       PlaceholderColor="DarkGray"
+                        FontSize="12"
+                       Text="{Binding ToDateShamsi, Mode=TwoWay}"
+                       WidthRequest="175"/>
+            </HorizontalStackLayout>
+
+            <!-- دکمه سرچ بازه -->
+            <Button Text="{local:Loc SearchBTN}"
+                    Command="{Binding SearchByRangeCommand}"
+                    BackgroundColor="GhostWhite"
+                    TextColor="Black"
+                    FontAttributes="Bold"
+                    HeightRequest="40"
+                    CornerRadius="10"/>
+
+            <!-- دکمه افزودن تراکنش -->
+            <Button Text="{local:Loc AddTransactionBTN}" 
+                Command="{Binding ShowAddTransactionPopupCommand}"
+                BackgroundColor="#2196F3"
+                TextColor="White" FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="45"
+                HorizontalOptions="Fill"/>
+        </VerticalStackLayout>
+
+        <!-- ردیف 1: فضای باقی‌مانده صفحه -->
+        <Grid Grid.Row="1" RowDefinitions="*, Auto">
+            <Border Grid.Row="0" VerticalOptions="Fill" Stroke="Transparent" StrokeShape="RoundRectangle 10" StrokeThickness="3">
+                <!-- لیست تراکنش‌ها -->
+                <CollectionView ItemsSource="{Binding Transactions}" VerticalOptions="Fill"
+                            BackgroundColor="Transparent"
+                            Margin="5">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <SwipeView
+                            Threshold="60">
+                                <SwipeView.RightItems>
+                                    <SwipeItems Mode="Execute">
+                                        <SwipeItem
+                                        Text="{local:Loc DeleteItem}"
+                                        BackgroundColor="Crimson"
+                                        IconImageSource="delete.png"
+                                        Command="{Binding Path=BindingContext.DeleteTransactionCommand,
+                                                  Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                        CommandParameter="{Binding .}" />
+                                    </SwipeItems>
+                                </SwipeView.RightItems>
+                                <Border Margin="5"
+                            Padding="10"
+                            StrokeShape="RoundRectangle 12" StrokeThickness="2"                          
+                            Stroke="{Binding IsIncome, Converter={StaticResource BoolToColorConverter1}}">
+                                <Grid ColumnDefinitions="*,Auto"
+                                RowDefinitions="Auto,Auto,Auto">
+
+                                    <Label Text="{Binding Title}"
+                                   FontAttributes="Bold"
+                                   Grid.Row="0" Grid.Column="0"/>
+
+                                    <Label Text="{Binding Amount, StringFormat='{0:N0} ریال'}" 
+                                   TextColor="{Binding IsIncome, Converter={StaticResource BoolToColorConverter1}}"
+                                   Grid.Row="0" Grid.Column="1"/>
+
+                                    <Label Text="{Binding DateShamsi}"
+                                   FontSize="12" 
+                                   Grid.Row="1" Grid.Column="0"/>
+
+                                    <Label Text="{Binding Bank, StringFormat='بانک {0:N0}'}"
+                                   FontAttributes="Bold" TextColor="Gold"
+                                   Grid.Row="1" Grid.Column="0" VerticalTextAlignment="End"/>
+
+                                    <Button Text="مشاهده توضیحات" TextColor="White" Grid.Row="1" Grid.Column="1" BackgroundColor="#5e548e" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TransactionsVM}}, Path=ShowDetailsCommand}" CommandParameter="{Binding Id}" FontSize="12" />
+                                </Grid>
+                            </Border>
+                            </SwipeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+
+            <!-- فوتر ثابت -->
+            <VerticalStackLayout Grid.Row="1"
+            Padding="10"
+            Spacing="0"
+            HorizontalOptions="Start"
+            VerticalOptions="End">
+                <HorizontalStackLayout>
+                    <Label Text="{local:Loc Income}" FontSize="12" FontAttributes="Bold" TextColor="Azure"/>
+                    <Label FontSize="12" FontAttributes="Bold" TextColor="Azure"
+                    Text="{Binding IncomeAmount, StringFormat=' {0:N0} '}"/>
+                    <Label Text="{local:Loc Currency}" FontSize="12" FontAttributes="Bold" TextColor="Azure"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout>
+                    <Label Text="{local:Loc Cost}" FontSize="12" FontAttributes="Bold" TextColor="IndianRed"/>
+                    <Label FontSize="12" FontAttributes="Bold" TextColor="IndianRed"
+                    Text="{Binding ExpenseAmount, StringFormat=' {0:N0} '}"/>
+                    <Label Text="{local:Loc Currency}" FontSize="12" FontAttributes="Bold" TextColor="IndianRed"/>
+                </HorizontalStackLayout>
+                
+                <!-- Label بالانس با Converter -->
+                <Label FontSize="12" FontAttributes="Bold" 
+                TextColor="{Binding BalanceAmount, Converter={StaticResource BalanceColorConverter}}"
+                Text="{Binding BalanceAmount, Converter={StaticResource BalanceConverter}}"/>
+
+            </VerticalStackLayout>
+
+            <!-- Popup نیمه‌شفاف -->
+            <Grid IsVisible="{Binding IsDetailsVisible}" BackgroundColor="#AA000000">
+                <Border Padding="16" StrokeShape="RoundRectangle 12" BackgroundColor="White"
+                HorizontalOptions="Center" VerticalOptions="Center"
+                WidthRequest="300">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="20">
+                        <!-- ScrollView متن -->
+                        <ScrollView Grid.Row="0" VerticalScrollBarVisibility="Always" MaximumHeightRequest="250">
+                            <Label Text="{Binding DetailsText}" 
+                            TextColor="Black"
+                            
+                            LineBreakMode="WordWrap"/>
+                        </ScrollView>
+
+                        <!-- دکمه بستن همیشه پایین -->
+                        <Button Grid.Row="1" Text="{local:Loc ClosePopup}" Command="{Binding CloseDetailsCommand}" 
+                        BackgroundColor="Crimson" TextColor="White" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
